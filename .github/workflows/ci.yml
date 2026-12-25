@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build headless (NO_X11=1) and run full test suite
+        run: |
+          make NO_X11=1 re
+          make NO_X11=1 test
+
+      - name: Build and run ASan/UBSan smoke check
+        run: |
+          make NO_X11=1 debug
+          UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1" \
+            ./polsysdbg -n -R -L 45 -A 16 -N 20 -C 20 -k 60 -e 12 -m 3 -W 0.2 -S 0.03 -f 0.1 -a 0.01 -T 6 -t 0.005 -s 4711

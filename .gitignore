@@ -1,0 +1,29 @@
+# Build outputs
+build/
+polsys
+analysis
+polsysdbg
+test_unit
+*.o
+*.d
+*.a.tmp
+
+# Simulation runtime outputs
+stress.txt
+avg_stress.txt
+log.txt
+restart.dat
+*.trj
+*.bin
+*.xyz
+*.gif
+*.webp
+*.mp4
+
+# Editor / OS clutter
+*:Zone.Identifier
+*.swp
+*~
+__pycache__/
+*.pyc
+.pytest_cache/
